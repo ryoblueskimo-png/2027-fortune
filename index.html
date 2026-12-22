@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 丁未年個人流年解析｜陳亮老師易經占卜教室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EEE5;
+      --ink-primary: #1E3240;
+      --ink-body: #2E3438;
+      --ink-muted: #667078;
+      --gold: #B08336;
+      --gold-soft: #FBF4E6;
+      --border: #E4DDD0;
+      --danger: #A63A2B;
+      --danger-bg: #FDF2F0;
+      --radius: 12px;
+      --shadow: 0 8px 28px rgba(30, 50, 64, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      line-height: 1.85;
+      font-size: 16px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', 'PMingLiU', serif;
+      color: var(--ink-primary);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* ===== 登入畫面 ===== */
+    #loginView {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--ink-primary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 30px 30px;
+    }
+
+    .brand-kicker {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .login-title {
+      font-size: 25px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink-body);
+      background: #FCFBF8;
+      border: 1px solid #D5CEC0;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--ink-primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(30, 50, 64, 0.1);
+    }
+
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      background: var(--ink-primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #284254;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--danger-bg);
+      border: 1px solid #EBC7C2;
+      color: var(--danger);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .login-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+
+    /* ===== 報告主畫面 ===== */
+    #reportView {
+      display: none;
+    }
+
+    .report-header {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .report-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), #D8B572, var(--gold));
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-kicker {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #E2C68D;
+      margin-bottom: 6px;
+    }
+
+    .header-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .client-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      color: #E8EEF2;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: rgba(226, 198, 141, 0.2);
+      color: #F3DDA8;
+      border: 1px solid rgba(226, 198, 141, 0.45);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 9px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      transition: background-color 0.2s;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-print {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-print:hover {
+      background: #9B712B;
+    }
+
+    /* LINE 內建瀏覽器列印提醒 */
+    .print-tip {
+      background: var(--gold-soft);
+      border: 1px solid #E9D7B3;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #6B5020;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .print-tip strong {
+      color: #4D3813;
+    }
+
+    /* 分議題切換列 */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--bg-soft);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 11px 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(30, 50, 64, 0.08);
+    }
+
+    /* 報告內容面板 */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active,
+    body.show-all .tab-panel {
+      display: block;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(30, 50, 64, 0.04);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .prose p {
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child,
+    .prose ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong,
+    .caution-body strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .prose-list {
+      margin: 6px 0 14px 20px;
+      padding-left: 2px;
+    }
+
+    .prose-list li {
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    .prose-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 注意事項卡片 */
+    .caution-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .caution-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px 20px;
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+    }
+
+    .caution-index {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.5;
+      min-width: 24px;
+    }
+
+    .caution-body {
+      flex: 1;
+      text-align: justify;
+    }
+
+    .caution-body p {
+      margin-bottom: 10px;
+    }
+
+    .caution-body p:last-child,
+    .caution-body ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .caution-lead {
+      display: block;
+      font-family: 'Noto Serif TC', 'PMingLiU', serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    /* 預先提問與回答卡片 */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .qa-card {
+      padding: 20px 22px;
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .qa-label {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .qa-question {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #DFD6C5;
+    }
+
+    /* 年度總結框 */
+    .summary-box {
+      margin-top: 22px;
+      padding: 22px 24px;
+      background: var(--bg-soft);
+      border: 1px solid #DDD2BE;
+      border-left: 4px solid var(--ink-primary);
+      border-radius: 10px;
+    }
+
+    .summary-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    /* 2,500 元對談占卜專屬區塊 */
+    .consult-card {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px solid #DFC48D;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+
+    .consult-card.visible {
+      display: block;
+    }
+
+    .consult-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    .consult-list {
+      margin: 10px 0 0 20px;
+      font-size: 15px;
+      color: var(--ink-body);
+    }
+
+    .consult-list li {
+      margin-bottom: 6px;
+    }
+
+    /* 分頁底部切換導覽 */
+    .panel-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    body.show-all .panel-nav {
+      display: none;
+    }
+
+    .btn-nav {
+      padding: 10px 16px;
+      font-size: 14.5px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--bg-soft);
+    }
+
+    .btn-nav.hidden {
+      visibility: hidden;
+    }
+
+    /* 頁尾署名與專業邊界聲明 */
+    .report-footer {
+      text-align: center;
+      padding: 22px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.9;
+    }
+
+    .report-footer strong {
+      color: var(--ink-primary);
+    }
+
+    .disclaimer {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #7D868E;
+      line-height: 1.7;
+    }
+
+    /* 列印專用頁首（螢幕上隱藏） */
+    .print-only-header {
+      display: none;
+    }
+
+    /* 手機排版微調 */
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 14px 48px;
+      }
+
+      .login-card {
+        padding: 28px 20px 24px;
+      }
+
+      .report-header {
+        padding: 22px 18px 20px;
+      }
+
+      .header-title {
+        font-size: 22px;
+      }
+
+      .tab-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-card {
+        padding: 20px 18px;
+      }
+
+      .caution-item {
+        padding: 14px;
+        gap: 10px;
+      }
+    }
+
+    /* ===== 列印與另存 PDF 專用樣式 ===== */
+    @page {
+      size: A4;
+      margin: 15mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 11pt;
+        line-height: 1.72;
+      }
+
+      .no-print,
+      #loginView,
+      .report-header,
+      .print-tip,
+      .tab-bar,
+      .panel-nav {
+        display: none !important;
+      }
+
+      #reportView {
+        display: block !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #1E3240;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+      }
+
+      .print-only-header h1 {
+        font-size: 18pt;
+        margin-bottom: 4px;
+        color: #111111;
+      }
+
+      .print-only-meta {
+        font-size: 10pt;
+        color: #444444;
+      }
+
+      /* 強制展開全部三個區塊 */
+      .tab-panel {
+        display: block !important;
+      }
+
+      .section-card,
+      .consult-card {
+        box-shadow: none !important;
+        border: 1px solid #CCCCCC !important;
+        background: #FFFFFF !important;
+        padding: 14pt 16pt !important;
+        margin-bottom: 14pt !important;
+        border-radius: 4px !important;
+      }
+
+      .section-heading,
+      .qa-question,
+      .caution-lead,
+      .summary-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .section-heading {
+        font-size: 14pt;
+        padding-bottom: 6pt;
+        margin-bottom: 10pt;
+      }
+
+      .section-num {
+        background: #1E3240 !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .caution-item,
+      .summary-box,
+      .consult-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: #FFFFFF !important;
+      }
+
+      /* 提問回答篇幅較長時允許自然換頁，避免整頁留白 */
+      .qa-card {
+        break-inside: auto;
+        page-break-inside: auto;
+        background: #FFFFFF !important;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      .report-footer {
+        margin-top: 18pt;
+        padding-top: 10pt;
+        border-top: 1px solid #999999;
+        font-size: 9.5pt;
+        color: #333333;
+      }
+
+      .disclaimer {
+        font-size: 8.5pt;
+        color: #555555;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 登入驗證畫面 -->
+  <main id="loginView">
+    <section class="login-card" aria-label="個人流年解析登入">
+      <div class="brand-kicker">陳亮老師易經占卜教室</div>
+      <h1 class="login-title">2027 丁未年個人流年解析</h1>
+      <p class="login-subtitle">請輸入您預約時的姓名、手機號碼，以及陳亮老師通知您的 6 位數專屬密碼以開啟個人報告。</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputName">姓名</label>
+          <input type="text" id="inputName" name="name" placeholder="請輸入預約時的完整姓名" autocomplete="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputPhone">手機號碼</label>
+          <input type="tel" id="inputPhone" name="phone" inputmode="tel" placeholder="例如：0912345678" autocomplete="tel" required />
+          <div class="field-hint">不需區分橫線或空白，輸入預約電話即可。</div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputPassword">6 位數專屬密碼</label>
+          <input type="password" id="inputPassword" name="password" inputmode="numeric" maxlength="6" placeholder="請輸入老師提供的 6 位數字" autocomplete="one-time-code" required />
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">開啟個人流年報告</button>
+        <div id="errorBox" class="error-box" role="alert"></div>
+      </form>
+
+      <div class="login-footer">
+        <strong>陳亮老師易經占卜教室</strong><br />
+        電話：0961-411357｜官方 LINE@：@129uiadu
+      </div>
+    </section>
+  </main>
+
+  <!-- 報告閱讀畫面 -->
+  <div id="reportView" class="container">
+    <!-- 列印專用頁首 -->
+    <div class="print-only-header">
+      <h1>2027 丁未年個人流年解析</h1>
+      <div class="print-only-meta" id="printMeta"></div>
+    </div>
+
+    <!-- 螢幕頁首 -->
+    <header class="report-header no-print">
+      <div class="header-top">
+        <div>
+          <div class="header-kicker">陳亮老師易經占卜教室</div>
+          <h1 class="header-title">2027 丁未年個人流年解析</h1>
+          <div class="client-meta">
+            <span id="clientNameDisplay"></span>
+            <span id="tierBadge" class="tier-badge"></span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-action btn-print" id="printBtn">列印／存成 PDF</button>
+          <button type="button" class="btn-action" id="logoutBtn">登出</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LINE 瀏覽器與列印提醒 -->
+    <div class="print-tip no-print" id="printTip">
+      <strong>列印與儲存提醒：</strong>點選上方「列印／存成 PDF」會自動展開全部區塊為完整 A4 文件。若您是從 LINE 點開此頁，建議先點選畫面角落的「⋯」，改以 <strong>Safari 或 Chrome 瀏覽器</strong>開啟後再進行存檔或列印。
+    </div>
+
+    <!-- 分議題切換列 -->
+    <nav class="tab-bar no-print" aria-label="報告章節切換">
+      <button type="button" class="tab-btn active" data-tab="overview">① 整體運勢</button>
+      <button type="button" class="tab-btn" data-tab="cautions">② 注意事項</button>
+      <button type="button" class="tab-btn" data-tab="qa">③ 提問與總結</button>
+      <button type="button" class="tab-btn" data-tab="all">全部展開</button>
+    </nav>
+
+    <!-- 區塊一：2027 整體運勢 -->
+    <section class="tab-panel active" id="panel-overview">
+      <article class="section-card">
+        <h2 class="section-heading">
+          <span class="section-num">1</span>
+          <span>2027 丁未年整體運勢</span>
+        </h2>
+        <div id="overviewContent" class="prose"></div>
+      </article>
+      <div class="panel-nav">
+        <button type="button" class="btn-nav hidden">上一章</button>
+        <button type="button" class="btn-nav" data-goto="cautions">下一章：特別注意事項 →</button>
+      </div>
+    </section>
+
+    <!-- 區塊二：需要特別注意的地方 -->
+    <section class="tab-panel" id="panel-cautions">
+      <article class="section-card">
+        <h2 class="section-heading">
+          <span class="section-num">2</span>
+          <span>需要特別注意的地方</span>
+        </h2>
+        <div id="cautionsContent" class="caution-list"></div>
+      </article>
+      <div class="panel-nav">
+        <button type="button" class="btn-nav" data-goto="overview">← 上一章：整體運勢</button>
+        <button type="button" class="btn-nav" data-goto="qa">下一章：提問與年度總結 →</button>
+      </div>
+    </section>
+
+    <!-- 區塊三：預先提問與年度總結 -->
+    <section class="tab-panel" id="panel-qa">
+      <article class="section-card">
+        <h2 class="section-heading">
+          <span class="section-num">3</span>
+          <span>預先提問具體回答與年度總結</span>
+        </h2>
+        <div id="qaContent" class="qa-list"></div>
+
+        <div id="summaryBox" class="summary-box">
+          <h3 class="summary-title">2027 年度總結</h3>
+          <div id="summaryContent" class="prose"></div>
+        </div>
+      </article>
+      <div class="panel-nav">
+        <button type="button" class="btn-nav" data-goto="cautions">← 上一章：特別注意事項</button>
+        <button type="button" class="btn-nav" data-goto="all">檢視完整報告</button>
+      </div>
+    </section>
+
+    <!-- 2,500 元方案專屬區塊：對談占卜預約說明 -->
+    <section id="consultCard" class="consult-card">
+      <h2 class="consult-title">專屬權益：一對一對談／線上占卜預約說明</h2>
+      <p>您的方案包含「面談或線上占卜」，可針對今年最在意的具體決策進行細部占卜與討論：</p>
+      <ul class="consult-list">
+        <li><strong>提問額度：</strong>最多可問 <strong>三題</strong>，建議先詳閱本份流年報告後，整理出最需要拿捏時機或抉擇的具體問題。</li>
+        <li><strong>預約方式：</strong>請透過官方 LINE@（<strong>@129uiadu</strong>）或致電 <strong>0961-411357</strong> 與陳亮老師約定面談或線上時段。</li>
+      </ul>
+    </section>
+
+    <!-- 頁尾固定署名與專業邊界說明 -->
+    <footer class="report-footer">
+      <div><strong>陳亮老師易經占卜教室</strong></div>
+      <div>電話：0961-411357｜官方 LINE@：@129uiadu</div>
+      <div class="disclaimer">本報告係依傳統紫微斗數觀點整理之年度趨勢概要參考，旨在協助您掌握節奏與思考方向；涉及醫療診斷、法律訴訟或具體投資決策，請務必諮詢各領域專業人士。</div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Google Apps Script 雲端查詢網址（已填入您的正式部署網址）
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwMxgGoQ4OQ5pklZQ918Vj8PjD3cjd8gCvTjrVyLtrXI7f81lLiITSqcYBygTGDLWRtxw/exec';
+
+    const loginView = document.getElementById('loginView');
+    const reportView = document.getElementById('reportView');
+    const loginForm = document.getElementById('loginForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorBox = document.getElementById('errorBox');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      overview: document.getElementById('panel-overview'),
+      cautions: document.getElementById('panel-cautions'),
+      qa: document.getElementById('panel-qa')
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 安全轉譯 **粗體**（先做 HTML 跳脫再轉換，零 XSS 風險，同時避免畫面出現裸露星號）
+    function formatInline(str) {
+      return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+
+    // 同時支援一般分段與條列清單（以 ・、•、- 開頭會自動轉成好掃讀的條列）
+    function renderRichLines(lines) {
+      let html = '';
+      let inList = false;
+      lines.forEach(line => {
+        const bulletMatch = line.match(/^(?:[・•●▪]|-\s+)\s*(.+)$/);
+        if (bulletMatch) {
+          if (!inList) {
+            html += '<ul class="prose-list">';
+            inList = true;
+          }
+          html += `<li>${formatInline(bulletMatch[1])}</li>`;
+        } else {
+          if (inList) {
+            html += '</ul>';
+            inList = false;
+          }
+          html += `<p>${formatInline(line)}</p>`;
+        }
+      });
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    function renderParagraphs(text) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) return '<p>（尚無內容）</p>';
+      const lines = cleaned.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      return renderRichLines(lines);
+    }
+
+    // 支援新版陣列（每則注意事項內部可自由按 Enter 分段或條列，不跑版）
+    function renderCautions(cautionsInput) {
+      let items = [];
+      if (Array.isArray(cautionsInput)) {
+        items = cautionsInput.map(s => String(s || '').trim()).filter(Boolean);
+      } else {
+        const cleaned = String(cautionsInput || '').trim();
+        if (cleaned) {
+          items = cleaned.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        }
+      }
+
+      if (items.length === 0) {
+        return '<p>（尚無特別注意事項）</p>';
+      }
+
+      return items.map((raw, idx) => {
+        const stripped = raw.replace(/^([0-9０-９]+[、.．)]|[①②③④⑤⑥⑦⑧⑨⑩]|[-•・])\s*/, '');
+        const paras = stripped.split(/\n+/).map(p => p.trim()).filter(Boolean);
+        let leadHtml = '';
+        let bodyParas = [];
+
+        if (paras.length > 0) {
+          const first = paras[0].replace(/^\*\*|\*\*$/g, '');
+          const m = first.match(/^([^：:]{2,50})[：:]\s*(.*)$/);
+          if (m) {
+            leadHtml = `<span class="caution-lead">${escapeHtml(m[1].replace(/\*\*/g, ''))}</span>`;
+            if (m[2]) bodyParas.push(m[2]);
+            bodyParas = bodyParas.concat(paras.slice(1));
+          } else if (paras.length > 1 && first.length <= 50 && !/^(?:[・•●▪]|-\s+)/.test(first)) {
+            leadHtml = `<span class="caution-lead">${escapeHtml(first.replace(/\*\*/g, ''))}</span>`;
+            bodyParas = paras.slice(1);
+          } else {
+            bodyParas = paras;
+          }
+        }
+
+        const bodyHtml = renderRichLines(bodyParas);
+        return `
+          <div class="caution-item">
+            <div class="caution-index">${idx + 1}.</div>
+            <div class="caution-body">${leadHtml}${bodyHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuestions(questions) {
+      if (!Array.isArray(questions) || questions.length === 0) {
+        return '';
+      }
+      const numLabels = ['一', '二', '三', '四', '五'];
+      return questions.map((item, idx) => {
+        const label = `預先提問${numLabels[idx] || (idx + 1)}`;
+        const titleHtml = item.title
+          ? `<div class="qa-question">${escapeHtml(item.title)}</div>`
+          : '';
+        return `
+          <div class="qa-card">
+            <span class="qa-label">${label}</span>
+            ${titleHtml}
+            <div class="prose">${renderParagraphs(item.answer)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabKey) {
+      tabBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+
+      if (tabKey === 'all') {
+        document.body.classList.add('show-all');
+      } else {
+        document.body.classList.remove('show-all');
+        Object.keys(panels).forEach(key => {
+          panels[key].classList.toggle('active', key === tabKey);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+    });
+
+    function displayReport(report) {
+      document.getElementById('clientNameDisplay').textContent = `${report.clientName} 您好`;
+      document.getElementById('tierBadge').textContent = report.tierLabel;
+      document.getElementById('printMeta').textContent = `委託人：${report.clientName}｜方案：${report.tierLabel}`;
+
+      document.getElementById('overviewContent').innerHTML = renderParagraphs(report.overview);
+      document.getElementById('cautionsContent').innerHTML = renderCautions(report.cautions);
+
+      const qaHtml = renderQuestions(report.questions);
+      const qaContainer = document.getElementById('qaContent');
+      qaContainer.innerHTML = qaHtml || '<p>（本次未填寫預先提問）</p>';
+
+      const summaryBox = document.getElementById('summaryBox');
+      if (report.summary && report.summary.trim() !== '') {
+        summaryBox.style.display = 'block';
+        document.getElementById('summaryContent').innerHTML = renderParagraphs(report.summary);
+      } else {
+        summaryBox.style.display = 'none';
+      }
+
+      const consultCard = document.getElementById('consultCard');
+      consultCard.classList.toggle('visible', report.tier === 'plus');
+
+      if (/Line\//i.test(navigator.userAgent)) {
+        document.getElementById('printTip').innerHTML =
+          '<strong>偵測到您正在使用 LINE 瀏覽器：</strong>LINE 內建畫面無法直接存成 PDF。若要列印或存檔，請點選畫面右下角或右上角的「⋯」，選擇<strong>「以預設瀏覽器開啟」</strong>（Chrome 或 Safari）後再點選列印。';
+      }
+
+      loginView.style.display = 'none';
+      reportView.style.display = 'block';
+      switchTab('overview');
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    function normalizeDigits(str) {
+      return String(str || '')
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/\D/g, '');
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+
+      const name = document.getElementById('inputName').value.trim();
+      const phone = normalizeDigits(document.getElementById('inputPhone').value);
+      const password = normalizeDigits(document.getElementById('inputPassword').value);
+
+      if (!name || !phone || password.length !== 6) {
+        showError('請完整輸入姓名、手機號碼與 6 位數專屬密碼。');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '資料核對中，請稍候…';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'clientLogin', name, phone, password })
+        });
+        const data = await res.json();
+
+        if (data.ok && data.report) {
+          displayReport(data.report);
+        } else {
+          showError(data.message || '輸入資料或密碼有誤，請重新確認。');
+        }
+      } catch (err) {
+        showError('目前無法連線至查詢系統，請確認網路狀態或稍後再試。');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '開啟個人流年報告';
+      }
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // 登出並徹底清空畫面上的個人報告內容（避免共用電腦殘留）
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      loginForm.reset();
+      errorBox.style.display = 'none';
+      document.getElementById('clientNameDisplay').textContent = '';
+      document.getElementById('tierBadge').textContent = '';
+      document.getElementById('printMeta').textContent = '';
+      document.getElementById('overviewContent').innerHTML = '';
+      document.getElementById('cautionsContent').innerHTML = '';
+      document.getElementById('qaContent').innerHTML = '';
+      document.getElementById('summaryContent').innerHTML = '';
+      document.getElementById('consultCard').classList.remove('visible');
+      reportView.style.display = 'none';
+      loginView.style.display = 'flex';
+      document.body.classList.remove('show-all');
+      window.scrollTo({ top: 0 });
+    });
+  </script>
+</body>
+</html>
